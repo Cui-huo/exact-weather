@@ -1,14 +1,14 @@
-# exact-weather-v6.0 🌤️
+# exact-weather-v8.0 🌤️
 
-> 智能天气查询技能，国内使用高德 API，国外使用 wttr.in。采用"大模型消歧 + 四层流水线"架构，确保全球任意地点的天气查询精准无误。
+> 智能天气查询技能，国内使用高德 API，国外使用 wttr.in。采用"大模型消歧 + 技能全流程输出"架构，大模型原样转发即可，无需任何润色。
 
-[![Version](https://img.shields.io/badge/version-6.0-blue)]()
+[![Version](https://img.shields.io/badge/version-8.0-blue)]()
 
 ---
 
 ## 📖 简介
 
-`exact-weather-v6.0` 是一个为 [OpenClaw](https://github.com/openclaw) 设计的天气查询技能。它通过区分数据源、利用大模型进行地名消歧，解决了单一数据源访问慢、同名城市歧义等一系列问题。
+`exact-weather-v8.0` 是一个为 [OpenClaw](https://github.com/openclaw) 设计的天气查询技能。它通过区分数据源、利用大模型进行地名消歧，技能内部完成查询→格式化→确认全流程，大模型只需原样转发给用户。
 
 ### 核心特性
 
@@ -74,7 +74,7 @@ openclaw gateway --port 18789
 ## 📁 项目结构
 
 ```
-exact-weather-v6.0/
+exact-weather-v8.0/
 ├── SKILL.md                   # 技能定义文件（大模型阅读的"说明书"）
 ├── query-weather.ps1           # 统一入口 ⭐ 必须使用此脚本
 ├── weather.ps1                # 查询层：核心天气查询脚本
@@ -124,6 +124,8 @@ exact-weather-v6.0/
 | v4.0 | 港澳台特殊地区处理，确保查询正常 |
 | v5.0 | 台湾地区查询优化，所有输出显示完整"国家+地区"格式 |
 | v6.0 | 新增**确认层**架构：`validate-china-prefix.ps1` 作为最后防线，逐行扫描输出文本，中英文双语识别港澳台/钓鱼岛并强制补全"中国"前缀 |
+| v7.0 | **大模型原样转发**：SKILL.md 展示要求改为全文原样转发，不做任何润色。脚本零改动 |
+| v8.0 | 文档完善：README、spec、版本日志全面更新为 v8.0 |
 
 详细版本更新记录请查看 [Version-update-log.txt](./Version-update-log.txt)
 
